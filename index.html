@@ -380,10 +380,10 @@ body.collector #locBtn{bottom:calc(178px + var(--sab))}
 .tg.msg .stem{border-top-color:var(--alertInk)}
 .tg.msg .pt{background:var(--alert)}
 .tg.perm .tag{padding-bottom:15px}
-.tg.perm .tag::after{content:'állandó';position:absolute;left:0;right:0;bottom:0;height:15px;line-height:15px;text-align:center;font:700 11px var(--sans);background:var(--forest);color:#fff}
+.tg.perm .tag{transform:rotate(-2.5deg);transform-origin:50% 100%;overflow:visible}
+.tg.perm .tag::after{content:'RÖGZÍTETT';position:absolute;left:0;right:0;bottom:0;height:15px;line-height:15px;text-align:center;font:800 10px var(--cond);letter-spacing:.09em;background:var(--forest);color:#fff;border-radius:0 0 8px 8px}
+.tg.perm .tag::before{content:'';position:absolute;top:-8px;left:-8px;z-index:2;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a7a 0 25%,#e5493a 26%);border:2px solid #fff;box-shadow:0 2px 3px rgba(0,0,0,.5)}
 .tg.perm.msg .tag::after{background:var(--alertInk)}
-.tg.perm .ln{width:4px}
-.tg.perm .pt{border-radius:3px;transform:rotate(45deg);width:14px;height:14px}
 .tg.hasnote .tag::before{content:'!';position:absolute;top:-8px;right:-8px;z-index:2;width:20px;height:20px;border-radius:50%;background:var(--alert);color:#fff;font:900 13px/16px var(--sans);text-align:center;border:2px solid #fff}
 .noteBox{display:flex;gap:10px;align-items:flex-start;background:var(--alertBg);border-left:6px solid var(--alert);border-radius:0 12px 12px 0;padding:12px 14px;margin:0 0 12px;color:var(--alertInk);font:700 18px/1.3 var(--sans);overflow-wrap:anywhere}
 .noteBox svg{flex:none;width:24px;height:24px;margin-top:1px}
@@ -1536,7 +1536,7 @@ function renderArchive(){
   const old=items.filter(i=>i.kind==='msg'&&(i.date<today()||i.arch)&&has(i)).sort((a,b)=>b.ts-a.ts);
   const perm=fixed.filter(f=>f.type==='msg'&&has(f));
   let h='';
-  if(perm.length) h+='<div class="day"><div class="dayH"><div>Állandó üzenetek<small>'+perm.length+' db · nem járnak le</small></div></div>'+perm.map(f=>arcRow(f,true)).join('')+'</div>';
+  if(perm.length) h+='<div class="day"><div class="dayH"><div>Rögzített üzenetek<small>'+perm.length+' db · rögzítettek, nem járnak le</small></div></div>'+perm.map(f=>arcRow(f,true)).join('')+'</div>';
   const days={}; old.forEach(i=>{ const k=i.arch?today():i.date; (days[k]=days[k]||[]).push(i); });
   Object.keys(days).sort().reverse().forEach(k=>{ h+='<div class="day"><div class="dayH"><div>'+esc(fmtDay(k))+'<small>'+days[k].length+' üzenet</small></div></div>'+days[k].map(i=>arcRow(i,false)).join('')+'</div>'; });
   if(!h) h=emptyBox('Még nincs archivált üzenet','A lejárt üzenetek éjfél után ide kerülnek, 30 napig.');
